@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comunidade Limiar — um espaço de autoconhecimento, espiritualidade e prática consciente, conduzido por Marcela. Entre e tenha acesso a tudo.">
+  <title>Comunidade Limiar | O início da travessia</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: rgba(255,255,255,.05);
+      --text: #f2efe8;
+      --muted: #b8b2a6;
+      --accent: #d4b06a;
+      --accent-dark: #b8924a;
+      --border: rgba(255,255,255,.12);
+      --max: 820px;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.09), transparent 55%), var(--bg);
+      color: var(--text);
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    h1, h2, h3 { font-family: "Georgia", "Times New Roman", serif; letter-spacing: -.01em; line-height: 1.12; margin: 0 0 16px; color: #ffffff; }
+    h1 { font-size: clamp(2.8rem, 7vw, 4.6rem); }
+    h2 { font-size: clamp(1.7rem, 3.8vw, 2.5rem); margin-top: 8px; }
+    h3 { font-size: 1.15rem; }
+    p { color: var(--muted); margin: 0 0 16px; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: clamp(52px, 8vw, 92px) 0; }
+    .eyebrow { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 720px; }
+    .center { text-align: center; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 14px 28px; border: 0; border-radius: 999px;
+      background: var(--accent); color: #1a150c; font-weight: 700; cursor: pointer;
+      text-decoration: none; transition: background .2s ease, transform .2s ease;
+      box-shadow: 0 8px 28px rgba(212,176,106,.25);
+    }
+    .button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .button--ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); box-shadow: none; }
+    .button-wrap { display: flex; justify-content: center; margin-top: 30px; flex-wrap: wrap; gap: 12px; }
+    .hero { padding: clamp(70px, 11vw, 130px) 0 60px; text-align: center; }
+    .hero .container { display: flex; flex-direction: column; align-items: center; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; margin-bottom: 20px; backdrop-filter: blur(6px); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
+    .photo { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg); }
+    .section--compact { padding: clamp(40px, 6vw, 64px) 0; }
+    .about-photo { max-width: 280px; margin: 0 auto 24px; }
+    .about-copy .eyebrow { margin-bottom: 8px; }
+    .about-copy h2 { margin-bottom: 10px; }
+    .about-copy p { font-size: .95rem; line-height: 1.6; margin: 0 0 10px; }
+    .about-columns { columns: 2; column-gap: 40px; }
+    @media (max-width: 720px) { .about-columns { columns: 1; } }
+    .disclaimer { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 26px; }
+    .feature { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .feature .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; margin-top: 6px; box-shadow: 0 0 12px rgba(212,176,106,.5); }
+    .feature p { margin: 0; color: var(--text); font-size: 1.02rem; }
+    .feature p b { color: var(--text); }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .gift { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; text-align: center; max-width: 470px; width: 100%; }
+    .gift ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; margin: 0; }
+    .gift li { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); }
+    .gift li::before { content: "✓"; color: var(--accent); }
+    .pain ul { list-style: none; padding: 0; border-top: 1px solid var(--border); margin: 0; }
+    .pain li { padding: 16px 0 16px 32px; position: relative; border-bottom: 1px solid var(--border); color: var(--muted); }
+    .pain li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+    .turn { font-family: "Georgia", "Times New Roman", serif; font-size: 1.5rem; line-height: 1.35; margin-top: 12px; color: var(--text); }
+    .turn strong { color: var(--accent); }
+    .items { display: grid; gap: 14px; }
+    .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; min-width: 0; backdrop-filter: blur(6px); }
+    .tag { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .ph { background: rgba(212,176,106,.12); border: 1px dashed var(--accent); border-radius: 6px; padding: 1px 6px; color: var(--accent); font-size: .85rem; }
+    @media (min-width: 640px) { .items { grid-template-columns: 1fr 1fr; } }
+    .author { display: grid; gap: 30px; align-items: center; }
+    @media (min-width: 700px) { .author { grid-template-columns: 240px 1fr; } }
+    .quote { font-family: "Georgia", "Times New Roman", serif; font-style: italic; font-size: 1.35rem; color: var(--muted); max-width: 28em; margin: 0 auto; }
+    .quote cite { display: block; font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-style: normal; font-size: .8rem; margin-top: 10px; letter-spacing: .04em; color: var(--muted); }
+    .top-header {
+      background: var(--accent);
+      color: #1a150c;
+      font-weight: 800;
+      letter-spacing: .05em;
+      font-size: .85rem;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+    }
+    .top-header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 6px 20px; max-width: none; text-align: center; }
+    .top-date { font-variant-numeric: tabular-nums; }
+    .countdown { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .c-value { font-variant-numeric: tabular-nums; font-weight: 900; font-size: 1rem; }
+    .c-label { font-size: .68rem; opacity: .85; text-transform: uppercase; letter-spacing: .05em; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.7);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal {
+      background: #14141b; border: 1px solid var(--border); border-radius: 18px; padding: 30px;
+      width: min(460px, 100%); box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    }
+    .modal h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .field { margin-top: 16px; }
+    .field label { display: block; font-weight: 600; color: var(--text); margin-bottom: 6px; font-size: .92rem; }
+    .field input {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+      border-radius: 10px; font: inherit; background: rgba(255,255,255,.06); color: var(--text);
+    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+    .modal-actions .button { flex: 1 1 160px; }
+    .close-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .status { font-size: .88rem; color: var(--muted); margin-top: 10px; min-height: 18px; }
+    footer { padding: 30px 0; text-align: center; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--border); }
+    .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 14px max(16px, env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-right,0px)); background: linear-gradient(0deg, var(--bg) 65%, rgba(10,10,15,0)); }
+    .sticky .button { width: 100%; text-align: center; }
+    @media (min-width: 720px) { .sticky { display: none; } }
+    .err { color: #e8a28a; font-size: .85rem; }
+    @media (max-width: 600px) {
+      body { padding-top: 80px; }
+      .two-col { grid-template-columns: 1fr; }
+      .top-header .container { flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px; }
+      .countdown { gap: 6px; }
+      .c-value { font-size: 0.9rem; }
+      .c-label { font-size: 0.6rem; }
+      .modal { padding: 20px; width: 92%; max-height: 88vh; overflow-y: auto; }
+      .modal-actions { flex-direction: column; }
+      .modal-actions .button { flex: none; width: 100%; min-height: 48px; }
+      .close-btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Comunidade gratuita · Autoconhecimento</span>
+        <h1>Pare de repetir os mesmos padrões sem entender por quê.</h1>
+        <p class="lead center" style="margin-inline:auto">Entre na <strong style="color:var(--accent)">Comunidade Limiar gratuita</strong> e receba o <strong style="color:var(--accent)">Guia Limiar</strong>: 5 exercícios para enxergar os padrões, crenças e expectativas que estão escolhendo por você. Faça em 1 hora, no seu ritmo.</p>
+        <div class="gift">
+          <span class="eyebrow">De presente ao entrar</span>
+          <ul>
+            <li>Guia Limiar em PDF, com 5 exercícios práticos</li>
+            <li>Desafio de 7 dias conduzido pela Marcela</li>
+          </ul>
+        </div>
+        <div class="button-wrap">
+          <button class="button" type="button" data-open-modal>Quero entrar grátis e receber o guia →</button>
+        </div>
+        <p class="disclaimer" style="margin-top:10px">100% gratuito. Você entra pelo WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section pain">
+      <div class="container">
+        <span class="eyebrow">Talvez você esteja nesse ponto</span>
+        <h2>Algo mudou, e o que antes parecia óbvio já não parece.</h2>
+        <ul>
+          <li>Você percebe que reage sempre do mesmo jeito, com pessoas diferentes.</li>
+          <li>Faz muita coisa por hábito, medo ou para agradar, e sente que se afastou de quem é.</li>
+          <li>Começou a questionar o que antes aceitava, mas não sabe por onde começar.</li>
+        </ul>
+        <p class="turn">Isso não é estar perdida. É o <strong>limiar</strong>: o momento em que você começa a acordar. O que falta é um caminho e companhia para atravessá-lo.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container center">
+        <span class="eyebrow">O que você recebe</span>
+        <h2>Dentro da comunidade</h2>
+        <div class="items">
+          <div class="item"><span class="tag">Assim que entrar</span><h3>O Guia Limiar</h3><p>5 exercícios guiados: onde você está, seu piloto automático, as histórias em que você acredita, o que já não faz sentido e uma nova escolha.</p></div>
+          <div class="item"><span class="tag">A partir de 29/11</span><h3>Desafio de 7 dias</h3><p>Um passo por dia, direto no grupo, para transformar o que você descobrir em prática.</p></div>
+          <div class="item"><span class="tag">Domingo, 18h</span><h3>Encontros ao vivo com a Marcela</h3><p>Para tirar dúvidas, refletir juntos e integrar o que foi vivido.</p></div>
+          <div class="item"><span class="tag">Sempre</span><h3>Um espaço seguro</h3><p>Compartilhe suas descobertas sem julgamento, com pessoas que estão na mesma travessia.</p></div>
+        </div>
+        <div class="button-wrap">
+          <button class="button" type="button" data-open-modal>Quero meu guia e minha vaga no desafio →</button>
+        </div>
+      </div>
+    </section>
+
+<section class="section section--compact">
+       <div class="container" style="text-align:center; margin-bottom:28px;">
+         <img class="photo about-photo" src="marcela.png" alt="Foto de Marcela, guia da Comunidade Limiar">
+         <span class="eyebrow">Quem conduz</span>
+         <h2>Prazer, eu sou a Marcela.</h2>
+       </div>
+       <div class="container about-copy about-columns">
+         <p>Desde pequena, sempre questionei o mundo ao meu redor. No início da adolescência, vivi um despertar que transformou minha visão de vida e me levou a buscar respostas para além daquilo que me ensinaram. Foi assim que começou minha jornada de autoconhecimento.</p>
+         <p>Desde então, estudo e pratico autoconhecimento, psicologia e espiritualidade, investigando os padrões que nos moldam e os processos que tornam a transformação possível. Hoje, compartilho o que aprendi ao longo dessa trajetória, transformando minhas experiências em ferramentas para quem também busca viver com mais consciência.</p>
+         <p>Criei a Comunidade Limiar porque sei que a busca pelo autoconhecimento pode ser solitária. Quando começamos a questionar nossas crenças e enxergar a vida por outras perspectivas, nem sempre encontramos compreensão nas pessoas que já fazem parte do nosso convívio.</p>
+         <p>Embora o mergulho interior seja individual, estar em contato com quem vive essa mesma busca amplia nossos horizontes, nos apresenta novas perspectivas e nos lembra de que não estamos sozinhos nesse processo.</p>
+         <p>A Limiar nasceu do desejo de reunir pessoas em torno dessa busca e criar um espaço que amplie as possibilidades de cada um, oferecendo ferramentas, conhecimentos e oportunidades de troca. Um lugar para compartilhar descobertas, acessar novas perspectivas e transformar o autoconhecimento em algo que ultrapassa a reflexão e se integra à vida.</p>
+         <p>O horário dos encontros ao vivo é domingo às 18h.</p>
+       </div>
+       <div class="container" style="margin-top:28px;">
+         <div class="button-wrap" style="justify-content:center;">
+           <button class="button" type="button" data-open-modal>Quero entrar na comunidade <span aria-hidden="true">→</span></button>
+         </div>
+       </div>
+     </section>
+
+    <section class="section center">
+      <div class="container">
+        <p class="quote">“Uma vida não examinada não vale a pena ser vivida.”<cite>— Sócrates, conforme registrado na Apologia de Sócrates, de Platão.</cite></p>
+        <h2 style="margin-top:32px">Entre quem você foi e quem escolhe ser.</h2>
+        <p class="lead" style="margin-inline:auto">O desafio começa em <strong style="color:var(--accent)">29/11</strong>. Entre agora, receba seu guia e faça os exercícios antes de começarmos juntas.</p>
+        <div class="button-wrap">
+          <button class="button" type="button" data-open-modal>Entrar na Comunidade Limiar (grátis) →</button>
+        </div>
+        <p class="disclaimer">A Comunidade Limiar é um espaço de autoconhecimento e prática consciente. Não substitui acompanhamento psicológico ou médico.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Comunidade Limiar · Conduzido por Marcela</p>
+      <p>Autoconhecimento · Consciência · Presença</p>
+    </div>
+  </footer>
+
+  <div class="sticky"><button class="button" type="button" data-open-modal>Quero entrar grátis →</button></div>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title">Inscreva-se na comunidade</h2>
+      <p>Deixe seu e-mail e WhatsApp para entrarmos em contato e liberar seu acesso.</p>
+      <form id="inscricao-form">
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" required placeholder="seu@email.com">
+        </div>
+        <div class="field">
+          <label for="whatsapp">Número de WhatsApp</label>
+          <input id="whatsapp" name="whatsapp" type="tel" required placeholder="(00) 00000-0000">
+        </div>
+        <div class="modal-actions">
+          <button class="button" type="submit">Enviar e entrar na comunidade</button>
+          <button class="button close-btn" type="button" id="close-modal">Cancelar</button>
+        </div>
+        <p class="status" id="form-status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const form = document.getElementById('inscricao-form');
+    const statusEl = document.getElementById('form-status');
+    const closeBtn = document.getElementById('close-modal');
+    const WHATSAPP_URL = 'https://chat.whatsapp.com/CqqhNrNCA2qGePNGpZ9gnt';
+    const isLocal = ['localhost','127.0.0.1',''].includes(window.location.hostname);
+    const API_URL = isLocal
+      ? 'http://localhost:8080/api/public/forms/limiar-jornada/submissions'
+      : 'https://form.ralecram.com.br/api/public/forms/o-inicio-da-travessia-um-guia-de-autoconhecimento-para-viver/submissions';
+
+    function openModal() { modal.classList.add('is-open'); }
+    function closeModal() { modal.classList.remove('is-open'); }
+
+    document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', openModal);
+    });
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    function gerarChave() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return 'id_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      if (!email || !whatsapp) return;
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Enviando...';
+
+      try {
+        await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            idempotencyKey: gerarChave(),
+            answers: isLocal
+              ? [
+                  { questionKey: 'q_email', text: email },
+                  { questionKey: 'q_whatsapp', text: whatsapp }
+                ]
+              : [
+                  { questionKey: 'q_8650a87cf2dd', text: email },
+                  { questionKey: 'q_550af6830f78', text: (whatsapp.match(/\d/g) || []).join('') }
+                ]
+          })
+        });
+      } catch (err) {
+        // Ignora falhas de rede/CORS e segue para o WhatsApp.
+      }
+
+      statusEl.textContent = 'Redirecionando...';
+      window.location.href = WHATSAPP_URL;
+    });
+
+  </script>
+</body>
+</html>
