@@ -36,6 +36,28 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-size-adjust: 100%; }
     body { margin: 0; background: var(--deep); color: var(--cream); font-family: var(--sans); font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+
+    /* =====================================================================
+       BARRA DE ROLAGEM (trilho de tinta, polegar de cera âmbar)
+       ===================================================================== */
+    @supports not selector(::-webkit-scrollbar) {
+      html { scrollbar-width: thin; scrollbar-color: #B77A2C #0B0905; }
+    }
+    html::-webkit-scrollbar { width: 12px; height: 12px; }
+    html::-webkit-scrollbar-track { background: #0B0905; box-shadow: inset 1px 0 0 rgba(246, 235, 217, .06); }
+    html::-webkit-scrollbar-thumb {
+      border: 3px solid #0B0905; border-radius: 999px;
+      background: linear-gradient(180deg, #FFD08A 0%, var(--amber) 45%, #A66A22 100%);
+      box-shadow: inset 0 0 0 1px rgba(255, 208, 138, .28);
+    }
+    html::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #FFE3B0 0%, #F2B24D 45%, #C27E2A 100%); }
+    html::-webkit-scrollbar-thumb:active { background: var(--amber); }
+    html::-webkit-scrollbar-corner, html::-webkit-scrollbar-track-piece { background: #0B0905; }
+    textarea::-webkit-scrollbar { width: 8px; }
+    textarea::-webkit-scrollbar-track { background: transparent; }
+    textarea::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(233, 165, 59, .45); }
+    textarea::-webkit-scrollbar-thumb:hover { background: rgba(233, 165, 59, .75); }
+
     img { max-width: 100%; display: block; }
     a { color: inherit; }
     button, textarea { font: inherit; }
@@ -80,11 +102,12 @@
        ===================================================================== */
     .room { position: relative; padding: 64px 0 calc(64px + var(--overlap)); margin-top: calc(var(--overlap) * -1); border-radius: 40px 40px 0 0; }
     @media (min-width: 768px) { .room { padding: 96px 0 calc(96px + var(--overlap)); } }
-    .room--night { background: var(--night); }
-    .room--oxblood { background: var(--oxblood); }
-    .room--moss { background: var(--moss); }
-    .room--umber { background: var(--umber); }
-    .room--deep { background: var(--deep); }
+    .room { background-repeat: no-repeat; background-size: 100% 140%; background-position: 50% 0%; }
+    .room--night { background-color: var(--night); background-image: radial-gradient(90% 60% at 78% 0%, rgba(242, 137, 74, .08), rgba(242, 137, 74, 0) 70%); }
+    .room--oxblood { background-color: var(--oxblood); background-image: radial-gradient(90% 60% at 22% 100%, rgba(233, 165, 59, .07), rgba(233, 165, 59, 0) 70%); }
+    .room--moss { background-color: var(--moss); background-image: radial-gradient(85% 65% at 50% 0%, rgba(233, 165, 59, .09), rgba(233, 165, 59, 0) 70%); }
+    .room--umber { background-color: var(--umber); background-image: radial-gradient(90% 60% at 80% 15%, rgba(242, 137, 74, .08), rgba(242, 137, 74, 0) 70%); }
+    .room--deep { background-color: var(--deep); }
 
     /* =====================================================================
        ATMOSFERA: vela que segue o cursor, vinheta, grão de filme, brasas
@@ -144,6 +167,8 @@
     .button--sm { padding: 8px 16px; font-size: .875rem; line-height: 1.25rem; }
     .button--block { width: 100%; }
     @media (hover: hover) and (pointer: fine) {
+      .button--primary:hover, .button--secondary:hover { transform: translateY(-2px); }
+      .button--primary:hover:active, .button--secondary:hover:active { transform: scale(.98); }
       .button--primary:hover::after { opacity: 1; }
       .button--primary:hover .ico { transform: translateX(4px); }
       .button--secondary:hover { border-color: var(--amber); }
@@ -173,6 +198,8 @@
        HERO
        ===================================================================== */
     .hero { position: relative; overflow: clip; background: var(--night); padding: 112px 0 calc(64px + var(--overlap)); }
+    .hero::before { content: ""; position: absolute; left: 64%; top: 42%; width: 900px; height: 900px; border-radius: 50%; translate: -50% -50%; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(242, 137, 74, .17), rgba(242, 137, 74, .06) 45%, rgba(242, 137, 74, 0) 72%); }
     @media (min-width: 768px) { .hero { padding: 144px 0 calc(96px + var(--overlap)); } }
     .hero__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 64px; align-items: center; }
     .hero__copy > * { animation: rise 900ms var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
@@ -272,6 +299,8 @@
     .diary { position: relative; max-width: 820px; margin: 56px auto 0; padding: 48px 24px 32px; background: var(--paper); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, .5); }
     @media (min-width: 640px) { .diary { padding: 56px 56px 40px; } }
     .diary::before { content: ""; position: absolute; top: 0; right: 40px; width: 28px; height: 72px; background: var(--lily); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+    .diary::after { content: ""; position: absolute; inset: -24px; z-index: -1; border-radius: 36px; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(233, 165, 59, .22), rgba(233, 165, 59, .06) 55%, rgba(233, 165, 59, 0) 100%); }
     .diary label { display: block; margin: 32px 0 8px; padding-right: 56px; font-family: var(--serif); font-weight: 500; font-size: 1.25rem; line-height: 1.75rem; color: var(--cream); text-wrap: balance; }
     .diary label:first-of-type { margin-top: 0; }
     .diary textarea { display: block; width: 100%; height: 96px; min-height: 96px; margin: 0; padding: 0 4px; border: 0; background-color: transparent; color: var(--cream); resize: vertical;
@@ -286,7 +315,11 @@
        PARA QUEM É / O QUE RECEBE
        ===================================================================== */
     .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-    .panel { padding: 32px; border-radius: 24px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+    .panel { padding: 32px; border-radius: 24px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); transition: transform 700ms var(--ease), box-shadow 700ms var(--ease); }
+    .panel.reveal.is-visible { transition: transform 700ms var(--ease), box-shadow 700ms var(--ease); }
+    @media (hover: hover) and (pointer: fine) {
+      .panel:not(.reveal):hover, .panel.reveal.is-visible:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--line-strong), 0 24px 60px rgba(0, 0, 0, .45), 0 0 48px rgba(233, 165, 59, .1); }
+    }
     .check-list { margin: 32px 0 0; padding: 0; list-style: none; }
     .check-list li { display: flex; align-items: flex-start; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line-soft); color: var(--muted); text-wrap: pretty; }
     .check-list li:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -346,8 +379,8 @@
        FOCO E REVELAR AO ROLAR
        ===================================================================== */
     button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
-    .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 800ms var(--ease), transform 800ms var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
-    .js .reveal.is-visible { opacity: 1; transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(40px) scale(.985); filter: blur(6px); transition: opacity 900ms var(--ease), transform 1100ms var(--ease), filter 900ms var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    .js .reveal.is-visible { opacity: 1; transform: none; filter: blur(0); }
 
     /* =====================================================================
        ANIMAÇÕES DE ROLAGEM
@@ -385,6 +418,9 @@
 
     /* Animações presas à rolagem (só onde o navegador sabe fazer, e sem movimento reduzido) */
     @media (prefers-reduced-motion: no-preference) {
+      @keyframes diary-glow { 50% { opacity: .6; transform: scale(.96); } }
+      .diary::after { animation: diary-glow 6s ease-in-out infinite; }
+
       @supports (animation-timeline: view()) {
         @keyframes wick-line { to { transform: scaleX(1); } }
         @keyframes wick-run { to { transform: translateX(0); } }
@@ -417,6 +453,20 @@
         .ticket { view-timeline: --tk block; }
         .ticket__main { animation: join-top linear both; animation-timeline: --tk; animation-range: entry 0% cover 42%; }
         .ticket__stub { animation: join-stub linear both; animation-timeline: --tk; animation-range: entry 0% cover 42%; }
+
+        /* Fundos, brilhos e rodapé que acompanham a rolagem */
+        @keyframes hero-glow { from { transform: scale(.86); opacity: .75; } to { transform: scale(1.4); opacity: .35; } }
+        @keyframes room-glow { from { background-position: 50% 0%; } to { background-position: 50% 100%; } }
+        @keyframes offer-glow { from { transform: scale(.78) rotate(-12deg); opacity: .55; } to { transform: scale(1.24) rotate(14deg); opacity: 1; } }
+        @keyframes tagline-drift { from { transform: translateY(36px) scale(.975); } to { transform: translateY(-36px) scale(1.025); } }
+        @keyframes footer-in { from { opacity: 0; transform: translateY(28px); } }
+        @keyframes mark-turn { from { opacity: 0; transform: rotate(-90deg) scale(.75); } }
+        .hero::before { animation: hero-glow linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+        .room { animation: room-glow linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+        .offer::before { animation: offer-glow linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+        .tagline__text { animation: tagline-drift linear both; animation-timeline: view(); animation-range: cover 15% cover 85%; }
+        .site-footer .container { animation: footer-in linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+        .site-footer .mark { animation: mark-turn linear both; animation-timeline: view(); animation-range: entry 0% cover 70%; }
       }
     }
 
@@ -429,7 +479,7 @@
       .embers { display: none; }
       .nav { animation-name: nav-fade; transform: translateX(-50%); }
       .hero__copy > *, .hero__art { animation-name: fade; }
-      .js .reveal { transform: none; transition: opacity 300ms ease; }
+      .js .reveal { transform: none; filter: none; transition: opacity 300ms ease; }
       .lily .petal, .lily .repro, [data-lily] { transition: none; }
       .acc summary::after { transition: none; }
       .acc details::details-content { transition: none; }
@@ -859,6 +909,45 @@
       } else if (candle) {
         // Sem mouse (celular) ou com movimento reduzido: a vela fica parada no alto da tela.
         candle.style.transform = "translate3d(" + (window.innerWidth * 0.5 - 380) + "px," + (window.innerHeight * 0.3 - 380) + "px,0)";
+      }
+
+      /* ---------- Rolagem com inércia (mouse/trackpad): o scroll desliza em vez de saltar ---------- */
+      if (finePointer && !reduce) {
+        const root = document.documentElement;
+        const maxScroll = () => Math.max(0, root.scrollHeight - window.innerHeight);
+        const clamp = (v) => Math.max(0, Math.min(maxScroll(), v));
+        let target = window.scrollY, current = target, raf = 0, active = false;
+        const tick = () => {
+          current += (target - current) * 0.115;
+          if (Math.abs(target - current) < 0.5) { current = target; active = false; }
+          window.scrollTo({ top: current, behavior: "instant" });
+          raf = active ? requestAnimationFrame(tick) : 0;
+        };
+        window.addEventListener("wheel", (e) => {
+          if (e.ctrlKey || e.defaultPrevented) return;
+          if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+          const el = e.target instanceof Element ? e.target.closest("textarea, input, select, [data-native-scroll]") : null;
+          if (el) return;
+          e.preventDefault();
+          const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1;
+          if (!active) {
+            target = current = window.scrollY;
+            window.scrollTo({ top: current, behavior: "instant" }); // assume o controle de uma rolagem suave em andamento (links âncora)
+          }
+          target = clamp(target + e.deltaY * unit * 1.08);
+          active = true;
+          if (!raf) raf = requestAnimationFrame(tick);
+        }, { passive: false });
+        window.addEventListener("scroll", () => {
+          if (active && Math.abs(window.scrollY - current) > 2) {
+            // Rolagem externa (barra, teclado, âncora): cede o controle.
+            target = current = window.scrollY;
+            active = false;
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+          } else if (!active) {
+            target = current = window.scrollY;
+          }
+        }, { passive: true });
       }
 
       /* ---------- Revelar ao rolar (uma vez) ---------- */
