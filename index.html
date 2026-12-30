@@ -445,8 +445,9 @@
     @media (min-width: 640px) { .ticket__main { padding: 48px 48px 40px; } .ticket__stub { padding: 40px 48px; } }
     .ticket .mark { width: 40px; height: 40px; margin: 0 auto 24px; }
     .ticket h3 { margin-bottom: 8px; text-wrap: balance; }
-    .price { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 3.75rem; line-height: 1; letter-spacing: -.03em; color: var(--amber); font-variant-numeric: lining-nums tabular-nums; }
+    .price { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 3.75rem; line-height: 1; letter-spacing: -.03em; color: var(--amber); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
     @media (min-width: 640px) { .price { font-size: 4.5rem; } }
+    @media (max-width: 359px) { .price { font-size: 3.25rem; } }
     .installments { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
     .installments span { padding: 8px 16px; border: 1px solid rgba(233, 165, 59, .38); border-radius: 9999px; color: var(--cream); font-variant-numeric: tabular-nums; }
     .note { margin-bottom: 24px; font-size: .875rem; line-height: 1.25rem; }
@@ -644,7 +645,7 @@
             <li>Comunidade no WhatsApp</li>
           </ul>
           <div class="button-row" style="--i:4">
-            <a class="button button--primary" href="#oferta"><span data-ano-novo="ano">Comece o ano com a pergunta 1</span><span data-ano-novo="sempre">Quero participar da jornada</span><i class="ico ico--arrow" aria-hidden="true"></i></a>
+            <a class="button button--primary" href="#oferta" data-scroll="checkout"><span data-ano-novo="ano">Comece o ano com a pergunta 1</span><span data-ano-novo="sempre">Quero participar da jornada</span><i class="ico ico--arrow" aria-hidden="true"></i></a>
             <a class="button button--secondary" href="#experimente">Experimentar 3 perguntas</a>
           </div>
           <p class="hero__micro" style="--i:5"><strong>Menos de R$ 0,08 por pergunta.</strong> R$ 27 à vista ou 12x de R$ 2,25.</p>
@@ -865,7 +866,7 @@
           <textarea id="q3"></textarea>
           <div class="button-row">
             <button class="button button--secondary" type="button" id="clear">Apagar respostas</button>
-            <a class="button button--primary" href="#oferta">Continuar a jornada<i class="ico ico--arrow" aria-hidden="true"></i></a>
+            <a class="button button--primary" href="#oferta" data-scroll="checkout">Continuar a jornada<i class="ico ico--arrow" aria-hidden="true"></i></a>
           </div>
           <p class="diary__more">A jornada completa tem 365 perguntas como essas.</p>
         </div>
@@ -930,7 +931,7 @@
           </div>
           <div class="ticket__stub">
             <p class="note">Pagamento único, sem renovação automática. Garantia de 7 dias.</p>
-            <a class="button button--primary button--block" href="[LINK_DO_CHECKOUT]" target="_blank" rel="noopener noreferrer">Quero participar<i class="ico ico--arrow" aria-hidden="true"></i></a>
+            <a class="button button--primary button--block" href="https://pay.hubla.com.br/grMprB27XOz69hGjHP7E" target="_blank" rel="noopener noreferrer">Quero participar<i class="ico ico--arrow" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>
@@ -1332,6 +1333,21 @@
         window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
         upd();
       }
+
+      /* ---------- CTAs que levam ao botão de compra, centralizado na tela ---------- */
+      document.querySelectorAll('a[data-scroll="checkout"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const cta = document.querySelector(".ticket__stub .button");
+          if (!cta) return;
+          e.preventDefault();
+          let y = 0;
+          for (let n = cta; n; n = n.offsetParent) y += n.offsetTop;
+          const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const top = Math.max(0, Math.min(max, y + cta.offsetHeight / 2 - window.innerHeight / 2));
+          window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+          try { history.replaceState(null, "", "#oferta"); } catch (err) {}
+        });
+      });
 
       /* ---------- Menu: marca a seção em que a pessoa está ---------- */
       if (hasIO) {
