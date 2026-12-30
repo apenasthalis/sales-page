@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0C0A06">
-  <meta name="description" content="Jornada de Autoconhecimento: 12 meses de perguntas guiadas, conduzidas por Marcela, para você se conhecer melhor, um tema por mês.">
+  <meta name="description" content="365 perguntas, uma por dia, para você enxergar o que se repete na sua vida e decidir o que quer mudar. Conduzidas por Marcela.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ralecram">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://ralecram.com.br/">
   <meta property="og:title" content="ralecram — Jornada de Autoconhecimento">
-  <meta property="og:description" content="12 meses de perguntas guiadas, conduzidas por Marcela, para você se conhecer melhor, um tema por mês.">
+  <meta property="og:description" content="365 perguntas, uma por dia, para você enxergar o que se repete na sua vida e decidir o que quer mudar. Conduzidas por Marcela.">
   <meta property="og:image" content="https://ralecram.com.br/og-thumbnail.jpg">
   <meta property="og:image:secure_url" content="https://ralecram.com.br/og-thumbnail.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -20,11 +20,18 @@
   <meta property="og:image:alt" content="Logo ralecram — Jornada de Autoconhecimento">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ralecram — Jornada de Autoconhecimento">
-  <meta name="twitter:description" content="12 meses de perguntas guiadas, conduzidas por Marcela, para você se conhecer melhor, um tema por mês.">
+  <meta name="twitter:description" content="365 perguntas, uma por dia, para você enxergar o que se repete na sua vida e decidir o que quer mudar. Conduzidas por Marcela.">
   <meta name="twitter:image" content="https://ralecram.com.br/og-thumbnail.jpg">
-  <title>Jornada de Autoconhecimento | Um tema por mês</title>
+  <title>Jornada de Autoconhecimento | 365 perguntas, uma por dia</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Crect x='-16' y='-16' width='32' height='32' rx='8' fill='%230C0A06'/%3E%3Cg fill='none' stroke='%23E9A53B' stroke-width='1.6'%3E%3Cellipse cy='-7' rx='3' ry='7'/%3E%3Cellipse cy='-7' rx='3' ry='7' transform='rotate(60)'/%3E%3Cellipse cy='-7' rx='3' ry='7' transform='rotate(120)'/%3E%3Cellipse cy='-7' rx='3' ry='7' transform='rotate(180)'/%3E%3Cellipse cy='-7' rx='3' ry='7' transform='rotate(240)'/%3E%3Cellipse cy='-7' rx='3' ry='7' transform='rotate(300)'/%3E%3C/g%3E%3C/svg%3E">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    // O gancho de ano novo ("Comece o ano com a pergunta 1") só aparece de 26/12 a 06/01.
+    (function () {
+      var d = new Date(), m = d.getMonth(), day = d.getDate();
+      if ((m === 11 && day >= 26) || (m === 0 && day <= 6)) document.documentElement.classList.add("ano-novo");
+    })();
+  </script>
   <style>
     /* =====================================================================
        TOKENS
@@ -110,6 +117,12 @@
     .center .eyebrow { justify-content: center; }
     .caption { font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
 
+    /* Gancho de ano novo: só entra em cena na virada (classe .ano-novo no <html>) */
+    [data-ano-novo] { display: none; }
+    [data-ano-novo="sempre"] { display: inline; }
+    html.ano-novo [data-ano-novo="sempre"] { display: none; }
+    html.ano-novo [data-ano-novo="ano"] { display: inline; }
+
     /* =====================================================================
        CÔMODOS (seções empilhadas, com topo em curva)
        ===================================================================== */
@@ -165,6 +178,7 @@
     .ico--check { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E"); }
     .ico--arrow { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z'/%3E%3C/svg%3E"); }
     .ico--calendar { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z'/%3E%3C/svg%3E"); }
+    .ico--chat { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M128 24a104 104 0 1 0 0 208 104 104 0 0 0 0-208Zm-40 92a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm40 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm40 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Z'/%3E%3C/svg%3E"); }
 
     /* =====================================================================
        BOTÕES
@@ -218,7 +232,13 @@
     .hero__copy > * { animation: rise 900ms var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
     .hero h1 { margin-bottom: 24px; }
     .js .hero h1 { animation: none; }
-    .trust { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 8px 32px; margin: 32px 0 0; padding: 0; list-style: none; color: var(--muted); }
+    .stats { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 28px 0 0; padding: 10px 18px; list-style: none; border: 1px solid var(--line); border-radius: 16px; background: rgba(233, 165, 59, .06); color: var(--cream); font-size: .875rem; line-height: 1.35rem; font-weight: 600; }
+    .stats li { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+    .stats li + li::before { content: "·"; margin: 0 12px; color: var(--amber); font-weight: 700; }
+    .stats strong { color: var(--amber); font-family: var(--serif); font-weight: 500; font-size: 1.25rem; line-height: 1; font-variant-numeric: lining-nums; letter-spacing: -.01em; }
+    .hero__micro { margin-top: 18px; font-size: .875rem; line-height: 1.45; color: var(--muted); }
+    .hero__micro strong { color: var(--cream); font-weight: 700; }
+    .trust { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 8px 32px; margin: 24px 0 0; padding: 0; list-style: none; color: var(--muted); }
     .trust li { display: flex; align-items: center; gap: 8px; }
     .trust .ico { width: 16px; height: 16px; color: var(--amber); }
     .hero__art { position: relative; justify-self: center; width: min(100%, 400px); animation: arch-in 1400ms var(--ease) 250ms both; }
@@ -232,6 +252,12 @@
       .hero__art { width: min(100%, 340px); } .hero__lily { width: 160%; }
       .trust { grid-template-columns: 1fr; }
     }
+    @media (max-width: 560px) {
+      .stats { display: grid; justify-items: start; gap: 8px; padding: 14px 18px; }
+      .stats li + li::before { display: none; }
+      .hero .button-row .button { padding-inline: 24px; }
+    }
+    @media (max-width: 359px) { .d1 { font-size: 2.625rem; } }
 
     /* Moldura em arco, como as janelas do moodboard */
     .arch { position: relative; margin: 0; aspect-ratio: 3 / 4; border-radius: 999px 999px 28px 28px; background: var(--paper);
@@ -251,6 +277,41 @@
     @media (max-width: 900px) { .why__grid { grid-template-columns: 1fr; gap: 32px; } }
 
     /* =====================================================================
+       O TEMPO COMO ESPELHO (a mesma pergunta, respondida em anos diferentes)
+       ===================================================================== */
+    .revisit { overflow: clip; }
+    .revisit::before { content: ""; position: absolute; right: 6%; top: 12%; width: 560px; height: 560px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(233, 165, 59, .13), rgba(233, 165, 59, 0) 72%); }
+    .revisit__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+    .revisit__copy .lead { margin-top: 24px; max-width: 460px; }
+    .revisit h2 .hl { white-space: normal; }
+    .mirror { position: relative; margin: 0; padding: 36px 28px 26px; border-radius: 24px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, .5); }
+    .mirror::before { content: ""; position: absolute; top: 0; right: 36px; width: 24px; height: 60px; background: var(--lily); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+    .mirror::after { content: ""; position: absolute; inset: -22px; z-index: -1; border-radius: 38px; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(233, 165, 59, .2), rgba(233, 165, 59, .05) 55%, rgba(233, 165, 59, 0) 100%); }
+    @media (min-width: 640px) { .mirror { padding: 40px 40px 28px; } }
+    .mirror__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; padding-right: 40px; }
+    .mirror__tag { color: var(--amber); font-size: .75rem; line-height: 1rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .mirror__q { margin: 0 0 24px; font-family: var(--serif); font-weight: 500; font-size: 1.375rem; line-height: 1.85rem; letter-spacing: -.01em; color: var(--cream); text-wrap: pretty; }
+    @media (min-width: 640px) { .mirror__q { font-size: 1.5rem; line-height: 2rem; } }
+    .mirror__years { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .mirror__year { display: flex; flex-direction: column; gap: 10px; min-height: 116px; padding: 13px 16px 14px; overflow: hidden; border: 1px solid rgba(233, 165, 59, .24); border-radius: 14px; background: rgba(12, 10, 6, .4); }
+    .mirror__label { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; line-height: 1.25rem; letter-spacing: .01em; color: var(--amber); font-variant-numeric: lining-nums; }
+    .mirror__year::after { content: ""; flex: 1; background: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(233, 165, 59, .2) 27px, rgba(233, 165, 59, .2) 28px); }
+    .mirror__caption { margin: 16px 0 0; font-size: .8125rem; line-height: 1.3rem; }
+    @media (max-width: 900px) {
+      .revisit__grid { grid-template-columns: 1fr; gap: 40px; }
+      .revisit__copy .lead { max-width: 560px; }
+    }
+    @media (max-width: 520px) {
+      .mirror { padding: 30px 20px 22px; }
+      .mirror::before { right: 26px; }
+      .mirror__q { font-size: 1.1875rem; line-height: 1.7rem; }
+      .mirror__years { gap: 10px; }
+      .mirror__year { min-height: 104px; padding: 12px 13px 12px; }
+    }
+
+    /* =====================================================================
        COMO FUNCIONA
        ===================================================================== */
     .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin: 64px 0 0; padding: 0; list-style: none; }
@@ -259,6 +320,24 @@
     .step__n { display: block; margin-bottom: 24px; font-family: var(--serif); font-weight: 500; font-size: 6rem; line-height: 1; letter-spacing: -.04em; color: var(--amber); }
     .step h3 { margin-bottom: 8px; }
     @media (max-width: 800px) { .steps { grid-template-columns: 1fr; gap: 40px; margin-top: 48px; } .step__n { font-size: 3.75rem; margin-bottom: 16px; } }
+    .steps-note { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 40px 0 0; padding: 0; list-style: none; color: var(--cream); font-size: .875rem; line-height: 1.25rem; font-weight: 600; }
+    .steps-note li { display: flex; align-items: center; gap: 8px; }
+    .steps-note .ico { width: 16px; height: 16px; color: var(--amber); }
+
+    /* Faixa da comunidade no WhatsApp */
+    .community-band { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 48px; padding: 32px; border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(120deg, rgba(233, 165, 59, .11), rgba(233, 165, 59, .035) 58%, rgba(233, 165, 59, 0)); }
+    .community-band__icon { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--line-strong); border-radius: 18px; background: rgba(233, 165, 59, .1); color: var(--amber); }
+    .community-band__icon .ico { width: 28px; height: 28px; }
+    .community-band .eyebrow { margin-bottom: 12px; }
+    .community-band .eyebrow::before { display: none; }
+    .community-band h3 { margin-bottom: 10px; color: var(--cream); }
+    .community-band p { max-width: 660px; }
+    @media (max-width: 560px) {
+      .community-band { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
+      .community-band__icon { width: 48px; height: 48px; border-radius: 14px; }
+      .community-band__icon .ico { width: 24px; height: 24px; }
+    }
 
     /* =====================================================================
        FRASE DE DESTAQUE (palavra por palavra) com o lírio abrindo ao fundo
@@ -291,11 +370,14 @@
     .month { color: var(--amber); font-size: .75rem; line-height: 1rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
     .acc__title { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -.01em; color: var(--cream); text-wrap: balance; }
     @media (min-width: 640px) { .acc:not(.acc--faq) .acc__title { font-size: 1.5rem; line-height: 2rem; } }
-    .acc ol { margin: 0; padding: 0 40px 24px 112px; color: var(--muted); }
+    .acc ol { margin: 0; padding: 0 40px 16px 112px; color: var(--muted); }
     .acc li { margin-bottom: 8px; padding-left: 4px; font-family: var(--serif); font-size: 1.125rem; line-height: 1.75rem; text-wrap: pretty; }
     .acc li::marker { color: var(--amber); font-family: var(--sans); font-size: .875rem; font-weight: 700; }
     .acc details > p { padding: 0 40px 24px 0; }
-    @media (max-width: 520px) { .acc summary { grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 12px; } .acc--faq summary { grid-template-columns: minmax(0, 1fr) 24px; } .acc ol { padding-left: 76px; padding-right: 0; } .acc details > p { padding-right: 0; } }
+    .acc .month-result { margin: 0; padding: 0 40px 18px 112px; font-family: var(--serif); font-size: 1.125rem; line-height: 1.75rem; color: var(--cream); text-wrap: pretty; }
+    .acc .month-result span { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: .6875rem; line-height: 1rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--amber); }
+    .acc .month-more { margin: 0; padding: 0 40px 28px 112px; color: var(--amber); font-size: .875rem; line-height: 1.25rem; font-weight: 700; letter-spacing: .01em; }
+    @media (max-width: 520px) { .acc summary { grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 12px; } .acc--faq summary { grid-template-columns: minmax(0, 1fr) 24px; } .acc ol { padding-left: 76px; padding-right: 0; } .acc details > p { padding-right: 0; } .acc .month-result, .acc .month-more { padding-left: 76px; padding-right: 0; } }
     /* Caixa aberta: brilho quente que entra pela esquerda e uma linha dourada que se desenha embaixo */
     .acc details::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 700ms var(--ease);
       background: linear-gradient(90deg, rgba(233, 165, 59, .09), rgba(233, 165, 59, 0) 72%); }
@@ -314,6 +396,11 @@
     .diary::before { content: ""; position: absolute; top: 0; right: 40px; width: 28px; height: 72px; background: var(--lily); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
     .diary::after { content: ""; position: absolute; inset: -24px; z-index: -1; border-radius: 36px; pointer-events: none;
       background: radial-gradient(closest-side, rgba(233, 165, 59, .22), rgba(233, 165, 59, .06) 55%, rgba(233, 165, 59, 0) 100%); }
+    .diary__progress { margin-bottom: 24px; padding-right: 56px; }
+    .diary__progress-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--muted); font-size: .8125rem; line-height: 1.25rem; font-weight: 600; }
+    .diary__progress-top strong { color: var(--amber); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .diary__track { height: 5px; overflow: hidden; border-radius: 999px; background: rgba(246, 235, 217, .16); }
+    .diary__track span { display: block; width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--amber), var(--lily)); transition: width 600ms var(--ease); }
     .diary label { display: block; margin: 32px 0 8px; padding-right: 56px; font-family: var(--serif); font-weight: 500; font-size: 1.25rem; line-height: 1.75rem; color: var(--cream); text-wrap: balance; }
     .diary label:first-of-type { margin-top: 0; }
     .diary textarea { display: block; width: 100%; height: 96px; min-height: 96px; margin: 0; padding: 0 4px; border: 0; background-color: transparent; color: var(--cream); resize: vertical;
@@ -322,6 +409,7 @@
       transition: background-color 400ms var(--ease); }
     .diary textarea:focus { outline: none; background-color: rgba(233, 165, 59, .05); }
     .diary .button-row { justify-content: flex-end; margin-top: 40px; }
+    .diary__more { margin: 24px 0 0; text-align: center; font-family: var(--serif); font-size: 1.125rem; line-height: 1.75rem; color: var(--cream); text-wrap: balance; }
     @media (max-width: 520px) { .diary .button-row { justify-content: stretch; } .diary .button { flex: 1 1 100%; } }
 
     /* =====================================================================
@@ -364,8 +452,12 @@
     .note { margin-bottom: 24px; font-size: .875rem; line-height: 1.25rem; }
     .price-sub { margin-top: 8px; }
     .price-card-term { display: block; }
-    @media (min-width: 640px) { .price-card-term { display: inline; } }
-    @media (max-width: 639px) { .price-card-sep { display: none; } }
+    .price-card-sep { display: none; }
+    .offer__sub { max-width: 580px; margin: 20px auto 0; }
+    .ticket__unit { margin: 12px 0 0; color: var(--cream); font-weight: 700; font-size: .9375rem; line-height: 1.4rem; }
+    .ticket__list { display: grid; gap: 10px; max-width: 350px; margin: 28px auto 0; padding: 0; list-style: none; text-align: left; color: var(--cream); font-size: .9375rem; line-height: 1.4rem; }
+    .ticket__list li { display: flex; align-items: flex-start; gap: 10px; }
+    .ticket__list .ico { width: 18px; height: 18px; margin-top: 1px; color: var(--amber); }
 
     /* =====================================================================
        SOBRE
@@ -413,11 +505,11 @@
     .js .reveal:has(.display.split-ready) { transform: none; }
 
     /* Linhas que entram uma depois da outra (meses, FAQ, listas, diário, texto da Marcela) */
-    .js :is(.acc details, .check-list li, .diary > label, .diary > textarea, .diary > .button-row, .about__copy > .eyebrow, .about__copy > p, .about__copy > .when, .installments span) {
+    .js :is(.acc details, .check-list li, .diary > .diary__progress, .diary > label, .diary > textarea, .diary > .button-row, .diary > .diary__more, .about__copy > .eyebrow, .about__copy > p, .about__copy > .when, .installments span) {
       opacity: 0; transform: translateY(24px);
       transition: opacity 800ms var(--ease), transform 800ms var(--ease), background-color 400ms var(--ease);
       transition-delay: calc(min(var(--r, 0), 8) * 70ms); }
-    .js :is(.acc details, .check-list li, .diary > label, .diary > textarea, .diary > .button-row, .about__copy > .eyebrow, .about__copy > p, .about__copy > .when, .installments span).is-visible { opacity: 1; transform: none; }
+    .js :is(.acc details, .check-list li, .diary > .diary__progress, .diary > label, .diary > textarea, .diary > .button-row, .diary > .diary__more, .about__copy > .eyebrow, .about__copy > p, .about__copy > .when, .installments span).is-visible { opacity: 1; transform: none; }
 
     /* Passos: a linha se desenha e o número aparece */
     .step::before { transform: scaleX(0); transform-origin: left; transition: transform 1400ms var(--ease) calc(var(--i, 0) * 150ms); }
@@ -497,7 +589,7 @@
       .acc summary::after { transition: none; }
       .acc details::details-content { transition: none; }
       .word { transition: none; }
-      .js :is(.acc details, .check-list li, .diary > label, .diary > textarea, .diary > .button-row, .about__copy > .eyebrow, .about__copy > p, .about__copy > .when, .installments span) { transform: none; transition: opacity 300ms ease; transition-delay: 0s; }
+      .js :is(.acc details, .check-list li, .diary > .diary__progress, .diary > label, .diary > textarea, .diary > .button-row, .diary > .diary__more, .about__copy > .eyebrow, .about__copy > p, .about__copy > .when, .installments span) { transform: none; transition: opacity 300ms ease; transition-delay: 0s; }
       .step::before, .js .diary::before { transform: none; transition: none; }
       .acc details::after { transform: scaleX(1); opacity: 0; transition: opacity 300ms ease; }
       .acc details[open]::after { opacity: 1; }
@@ -544,16 +636,22 @@
       <div class="container hero__grid">
         <div class="hero__copy">
           <span class="eyebrow" style="--i:0">Autoconhecimento</span>
-          <h1 class="display d1" style="--i:1">Conheça a si mesmo, <span class="hl">uma pergunta</span> <span class="nb">de cada vez.</span></h1>
-          <p class="lead" style="--i:2">Uma jornada de 12 meses conduzida por Marcela. A cada mês, um tema da sua vida e perguntas guiadas para você refletir, escrever e perceber o que se repete, o que mudou e o que importa para você.</p>
-          <div class="button-row" style="--i:3">
-            <a class="button button--primary" href="#oferta">Quero participar da jornada<i class="ico ico--arrow" aria-hidden="true"></i></a>
+          <h1 class="display d1" style="--i:1">Pare de repetir os mesmos padrões sem entender <span class="hl">por quê.</span></h1>
+          <p class="lead" style="--i:2">365 perguntas, uma por dia, para você enxergar o que se repete na sua vida e decidir o que quer mudar. Conduzidas por Marcela.</p>
+          <ul class="stats" style="--i:3" aria-label="A jornada em números">
+            <li><strong>365</strong> perguntas</li>
+            <li><strong>12</strong> temas</li>
+            <li>Comunidade no WhatsApp</li>
+          </ul>
+          <div class="button-row" style="--i:4">
+            <a class="button button--primary" href="#oferta"><span data-ano-novo="ano">Comece o ano com a pergunta 1</span><span data-ano-novo="sempre">Quero participar da jornada</span><i class="ico ico--arrow" aria-hidden="true"></i></a>
             <a class="button button--secondary" href="#experimente">Experimentar 3 perguntas</a>
           </div>
-          <ul class="trust caption" style="--i:4">
-            <li><i class="ico ico--check" aria-hidden="true"></i>Um tema por mês</li>
+          <p class="hero__micro" style="--i:5"><strong>Menos de R$ 0,08 por pergunta.</strong> R$ 27 à vista ou 12x de R$ 2,25.</p>
+          <ul class="trust caption" style="--i:6">
+            <li><i class="ico ico--check" aria-hidden="true"></i>Comunidade no WhatsApp</li>
             <li><i class="ico ico--check" aria-hidden="true"></i>100% online, no seu ritmo</li>
-            <li><i class="ico ico--check" aria-hidden="true"></i>Sem experiência prévia</li>
+            <li><i class="ico ico--check" aria-hidden="true"></i>Comece quando quiser</li>
             <li><i class="ico ico--check" aria-hidden="true"></i>Garantia de 7 dias</li>
           </ul>
         </div>
@@ -574,7 +672,31 @@
           <span class="eyebrow">Por que começar</span>
           <h2 class="display d2 d2--xl">Quando foi a última vez que você parou para se perguntar?</h2>
         </div>
-        <p class="lead reveal" style="--i:1">A rotina pede respostas rápidas para tudo, e sobra pouco tempo para olhar para as próprias escolhas. Reservar um momento por semana para escrever ajuda a organizar pensamentos e a enxergar com mais clareza o que você sente e quer.</p>
+        <p class="lead reveal" style="--i:1">A rotina pede respostas rápidas para tudo, e sobra pouco tempo para olhar para as próprias escolhas. Uma pergunta por dia, respondida com calma, ajuda a enxergar o que se repete e a decidir com mais consciência o que você quer mudar.</p>
+      </div>
+    </section>
+
+    <!-- O TEMPO COMO ESPELHO (a mesma pergunta, respondida em anos diferentes) -->
+    <section class="room room--moss revisit">
+      <div class="container revisit__grid">
+        <div class="revisit__copy reveal">
+          <span class="eyebrow">O tempo como espelho</span>
+          <h2 class="display d2">Responda hoje. Responda de novo daqui a um ano. <span class="hl">Veja o quanto você mudou.</span></h2>
+          <p class="lead">Cada pergunta tem espaço para responder em anos diferentes. Algumas respostas permanecem, outras mudam completamente.</p>
+        </div>
+        <div class="revisit__demo reveal" style="--i:1">
+          <figure class="mirror">
+            <div class="mirror__head"><span class="mirror__tag">Dezembro · última pergunta do ano</span></div>
+            <p class="mirror__q">Que mensagem quero deixar para mim quando voltar a esta página daqui a um ano?</p>
+            <div class="mirror__years" role="group" aria-label="Espaço para responder em 2027, 2028, 2029 e 2030">
+              <div class="mirror__year"><span class="mirror__label">2027</span></div>
+              <div class="mirror__year"><span class="mirror__label">2028</span></div>
+              <div class="mirror__year"><span class="mirror__label">2029</span></div>
+              <div class="mirror__year"><span class="mirror__label">2030</span></div>
+            </div>
+            <figcaption class="mirror__caption caption">Exemplo de como a pergunta aparece no diário: uma caixa de resposta para cada ano.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -583,13 +705,25 @@
       <div class="container">
         <div class="reveal">
           <span class="eyebrow">Como funciona</span>
-          <h2 class="display d2" style="max-width:720px">Um ritmo simples, que cabe na sua semana</h2>
+          <h2 class="display d2" style="max-width:720px">Um ritmo simples, que cabe no seu dia</h2>
         </div>
         <ol class="steps">
-          <li class="step reveal" style="--i:0"><span class="step__n" aria-hidden="true">1</span><h3 class="display d3">Receba o tema</h3><p>Todo mês um novo tema é liberado, com uma breve introdução da Marcela.</p></li>
-          <li class="step reveal" style="--i:1"><span class="step__n" aria-hidden="true">2</span><h3 class="display d3">Responda com calma</h3><p>Uma pergunta por semana, registrada no seu diário. Não existe resposta certa.</p></li>
-          <li class="step reveal" style="--i:2"><span class="step__n" aria-hidden="true">3</span><h3 class="display d3">Revise o mês</h3><p>Ao final, releia o que escreveu e escolha uma pequena ação para o mês seguinte.</p></li>
+          <li class="step reveal" style="--i:0"><span class="step__n" aria-hidden="true">1</span><h3 class="display d3">Abra a pergunta do dia.</h3><p>Cada dia do ano tem uma pergunta esperando por você, organizada em 12 temas.</p></li>
+          <li class="step reveal" style="--i:1"><span class="step__n" aria-hidden="true">2</span><h3 class="display d3">Responda com sinceridade, sem mínimo de palavras.</h3><p>Não existe resposta certa. Alguns minutos, ao acordar ou antes de dormir, já bastam.</p></li>
+          <li class="step reveal" style="--i:2"><span class="step__n" aria-hidden="true">3</span><h3 class="display d3">Volte no ano seguinte e compare.</h3><p>Cada pergunta guarda as respostas de anos diferentes. Veja o que permaneceu e o que mudou.</p></li>
         </ol>
+        <ul class="steps-note reveal">
+          <li><i class="ico ico--check" aria-hidden="true"></i>Esqueceu um dia? Responda depois.</li>
+          <li><i class="ico ico--check" aria-hidden="true"></i>Comece quando quiser.</li>
+        </ul>
+        <div class="community-band reveal">
+          <span class="community-band__icon" aria-hidden="true"><i class="ico ico--chat"></i></span>
+          <div class="community-band__copy">
+            <span class="eyebrow">Comunidade no WhatsApp</span>
+            <h3 class="display d3">Você não faz essa jornada sozinha(o).</h3>
+            <p>Junto com o diário, você entra na comunidade no WhatsApp: um espaço para quem está no mesmo caminho trocar o que descobre. Suas respostas continuam só suas.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -597,7 +731,7 @@
     <section class="room room--moss tagline" aria-label="Frase de destaque">
       <div class="tagline__lily" data-lily="tagline" aria-hidden="true"></div>
       <div class="container center">
-        <p class="display d2 d2--xl tagline__text" data-reveal-words>Conhecer a si mesmo não acontece de uma vez. Acontece em uma pergunta, uma semana e um mês de cada vez.</p>
+        <p class="display d2 d2--xl tagline__text" data-reveal-words>Conhecer a si mesmo não acontece de uma vez. Acontece em uma pergunta, um dia e um ano de cada vez.</p>
       </div>
     </section>
 
@@ -607,69 +741,105 @@
         <div class="split__aside reveal">
           <span class="eyebrow">O conteúdo</span>
           <h2 class="display d2">Suas perguntas, mês a mês</h2>
-          <p class="lead">Do primeiro ao décimo segundo mês. Toque em cada um para ver as perguntas.</p>
+          <p class="lead">Cada mês tem um tema, de 30 a 31 perguntas e um resultado possível: o que você passa a perceber. Toque para ver exemplos.</p>
         </div>
         <div class="acc">
-          <details open><summary><span class="month">Mês 1</span><span class="acc__title">Ponto de partida</span></summary><ol>
-            <li>Como você descreveria a sua vida hoje, em poucas frases?</li>
-            <li>O que tem ocupado mais os seus pensamentos?</li>
-            <li>O que você gostaria de entender melhor sobre si?</li>
-            <li>Como você quer se sentir daqui a um ano?</li></ol></details>
-          <details><summary><span class="month">Mês 2</span><span class="acc__title">Valores</span></summary><ol>
-            <li>O que você não negocia?</li>
-            <li>Quais atitudes você admira em outras pessoas?</li>
-            <li>Em que momento você agiu contra o que acredita?</li>
-            <li>Sua rotina reflete o que é importante para você?</li></ol></details>
-          <details><summary><span class="month">Mês 3</span><span class="acc__title">Emoções</span></summary><ol>
-            <li>Qual emoção apareceu com mais frequência neste mês?</li>
-            <li>O que costuma tirar você do sério?</li>
-            <li>Como você reage quando se sente contrariado?</li>
-            <li>O que ajuda você a se acalmar?</li></ol></details>
-          <details><summary><span class="month">Mês 4</span><span class="acc__title">Sua história</span></summary><ol>
-            <li>Que lembrança da infância ainda faz você sorrir?</li>
-            <li>Que ideias você aprendeu em casa e ainda repete?</li>
-            <li>Quais delas continuam fazendo sentido?</li>
-            <li>De qual superação você se orgulha?</li></ol></details>
-          <details><summary><span class="month">Mês 5</span><span class="acc__title">Relacionamentos</span></summary><ol>
-            <li>Com quem você se sente à vontade para ser quem é?</li>
-            <li>O que você espera das pessoas e não costuma dizer?</li>
-            <li>Que situação se repete nas suas relações?</li>
-            <li>Qual conversa você tem adiado?</li></ol></details>
-          <details><summary><span class="month">Mês 6</span><span class="acc__title">Limites</span></summary><ol>
-            <li>Quando você disse “sim” querendo dizer “não”?</li>
-            <li>O que você teme que aconteça ao recusar um pedido?</li>
-            <li>Onde você precisa de mais espaço?</li>
-            <li>Que limite você pode comunicar neste mês?</li></ol></details>
-          <details><summary><span class="month">Mês 7</span><span class="acc__title">Trabalho e propósito</span></summary><ol>
-            <li>Quais tarefas fazem o tempo passar rápido?</li>
-            <li>O que no seu trabalho drena a sua energia?</li>
-            <li>Que contribuição você gostaria de deixar?</li>
-            <li>O que você faria diferente na sua vida profissional?</li></ol></details>
-          <details><summary><span class="month">Mês 8</span><span class="acc__title">Dinheiro e escolhas</span></summary><ol>
-            <li>O que o dinheiro representa para você?</li>
-            <li>Que hábito de consumo você gostaria de rever?</li>
-            <li>Como você decide o que vale a pena?</li>
-            <li>Qual objetivo merece planejamento agora?</li></ol></details>
-          <details><summary><span class="month">Mês 9</span><span class="acc__title">Corpo e rotina</span></summary><ol>
-            <li>Como está a qualidade do seu descanso?</li>
-            <li>Que sinais de cansaço você costuma ignorar?</li>
-            <li>O que na sua rotina faz bem a você?</li>
-            <li>Que pequeno cuidado é possível começar?</li></ol></details>
-          <details><summary><span class="month">Mês 10</span><span class="acc__title">Medos</span></summary><ol>
-            <li>O que você deixaria de adiar se tivesse menos medo?</li>
-            <li>De qual julgamento você tenta se proteger?</li>
-            <li>Que medo se mostrou menor do que parecia?</li>
-            <li>Quem poderia apoiar você em um próximo passo?</li></ol></details>
-          <details><summary><span class="month">Mês 11</span><span class="acc__title">Forças e gratidão</span></summary><ol>
-            <li>Por quais qualidades as pessoas procuram você?</li>
-            <li>O que você faz bem e raramente reconhece?</li>
-            <li>Pelo que você é grato hoje?</li>
-            <li>A quem você gostaria de agradecer?</li></ol></details>
-          <details><summary><span class="month">Mês 12</span><span class="acc__title">Revisão e futuro</span></summary><ol>
-            <li>O que mudou em você desde o primeiro mês?</li>
-            <li>Que padrão você passou a perceber?</li>
-            <li>O que você quer manter?</li>
-            <li>Qual é a sua intenção para o próximo ciclo?</li></ol></details>
+          <details open><summary><span class="month">Jan</span><span class="acc__title">Quem sou eu?</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você começa o ano se olhando de verdade.</p>
+            <ol>
+              <li>Quem sou eu além do meu nome?</li>
+              <li>Se eu tivesse que me descrever com 3 palavras, quais seriam?</li>
+              <li>Quem eu seria se não tivesse medo do julgamento?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Fev</span><span class="acc__title">Relacionamentos</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você vê o que repete nas relações.</p>
+            <ol>
+              <li>Quais padrões emocionais eu repito nas relações sem perceber?</li>
+              <li>O que me assusta nos relacionamentos?</li>
+              <li>Como percebo que posso confiar em alguém?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Mar</span><span class="acc__title">Emoções</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você reconhece o que sente antes de reagir.</p>
+            <ol>
+              <li>O que eu costumo sentir, mas raramente permito mostrar?</li>
+              <li>Qual é a minha relação com a raiva?</li>
+              <li>Quais são os gatilhos que mais mexem comigo?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Abr</span><span class="acc__title">Infância e memórias</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você revisita o que aprendeu em casa.</p>
+            <ol>
+              <li>Quem eu era antes de me dizerem quem eu deveria ser?</li>
+              <li>Que regras da casa onde cresci ainda sigo, mesmo sem perceber?</li>
+              <li>Quanto da minha definição de sucesso foi herdada da minha família?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Mai</span><span class="acc__title">Propósito e caminhos</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você separa o que é seu do que não é.</p>
+            <ol>
+              <li>Que caminhos já trilhei que não eram meus?</li>
+              <li>O que faria se não houvesse pressão para dar certo?</li>
+              <li>Qual desejo meu venho adiando por medo de me decepcionar?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Jun</span><span class="acc__title">Corpo, intuição e presença</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você presta atenção nos sinais que ignora.</p>
+            <ol>
+              <li>Como meu corpo reage quando algo não está certo?</li>
+              <li>Em quais momentos ignoro meus sinais internos?</li>
+              <li>O que tenho feito no automático e gostaria de experimentar com mais atenção?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Jul</span><span class="acc__title">Sombra, medo e cura</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você olha para o que costuma evitar.</p>
+            <ol>
+              <li>O que eu mais evito olhar, e por que tenho medo disso?</li>
+              <li>Que atitudes critico nos outros, mas também tenho?</li>
+              <li>Que padrões de medo herdei da minha família?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Ago</span><span class="acc__title">Aceitação e transformação</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você distingue o que quer mudar do que precisa aceitar.</p>
+            <ol>
+              <li>O que realmente desejo mudar em mim e o que sinto que deveria mudar para atender às expectativas alheias?</li>
+              <li>O que eu preciso deixar ir para viver minha transformação com leveza?</li>
+              <li>Que hábito deixei para trás e o que ganhei com isso?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Set</span><span class="acc__title">Espiritualidade e conexão</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você organiza no que acredita.</p>
+            <ol>
+              <li>De onde vieram as crenças que carrego?</li>
+              <li>Em que acreditava há alguns anos e já não acredito mais?</li>
+              <li>Em que encontro amparo quando não tenho respostas?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Out</span><span class="acc__title">Desafios e superações</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você reconhece o que já superou.</p>
+            <ol>
+              <li>Que progresso meu quase passou despercebido?</li>
+              <li>O que costumo adiar por acreditar que será difícil?</li>
+              <li>Como reconheço a diferença entre persistir e insistir?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Nov</span><span class="acc__title">Relações e conexões</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você percebe como se relaciona com os outros.</p>
+            <ol>
+              <li>Quais são os meus limites nas relações, e como posso comunicá-los de forma saudável?</li>
+              <li>Que papel costumo assumir espontaneamente em um grupo?</li>
+              <li>O que a minha maneira de me relacionar com os outros diz sobre mim?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
+          <details><summary><span class="month">Dez</span><span class="acc__title">Gratidão e renovação</span></summary>
+            <p class="month-result"><span>O que você passa a perceber</span>Você fecha o ano relendo o que viveu.</p>
+            <ol>
+              <li>Que título daria ao capítulo que estou encerrando?</li>
+              <li>O que fiz por mim neste ano que merece ser reconhecido?</li>
+              <li>Que mensagem quero deixar para mim quando voltar a esta página daqui a um ano?</li>
+            </ol>
+            <p class="month-more">+ 26 outras perguntas</p></details>
         </div>
       </div>
     </section>
@@ -683,16 +853,21 @@
           <p class="lead" style="margin:24px auto 0">Suas respostas ficam salvas apenas neste navegador e não são enviadas a ninguém.</p>
         </div>
         <div class="diary reveal">
-          <label for="q1">O que tem ocupado mais os seus pensamentos?</label>
+          <div class="diary__progress">
+            <div class="diary__progress-top"><span>Progresso</span><strong id="diary-count">0 de 3 respondidas</strong></div>
+            <div class="diary__track" id="diary-track" role="progressbar" aria-label="Perguntas respondidas" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="diary-bar"></span></div>
+          </div>
+          <label for="q1">Quem sou eu além do meu nome?</label>
           <textarea id="q1"></textarea>
-          <label for="q2">O que hoje faz você se sentir bem consigo?</label>
+          <label for="q2">Que pequenos detalhes dizem muito sobre quem eu sou?</label>
           <textarea id="q2"></textarea>
-          <label for="q3">Que pequena mudança você gostaria de fazer este mês?</label>
+          <label for="q3">Se eu tivesse que me descrever com 3 palavras, quais seriam?</label>
           <textarea id="q3"></textarea>
           <div class="button-row">
             <button class="button button--secondary" type="button" id="clear">Apagar respostas</button>
             <a class="button button--primary" href="#oferta">Continuar a jornada<i class="ico ico--arrow" aria-hidden="true"></i></a>
           </div>
+          <p class="diary__more">A jornada completa tem 365 perguntas como essas.</p>
         </div>
       </div>
     </section>
@@ -714,11 +889,11 @@
           <span class="eyebrow">O que você recebe</span>
           <h2 class="display d2">Tudo organizado para acompanhar</h2>
           <ul class="check-list">
-            <li><i class="ico ico--check" aria-hidden="true"></i><span>12 temas mensais, com 48 perguntas guiadas.</span></li>
-            <li><i class="ico ico--check" aria-hidden="true"></i><span>Vídeo de introdução da Marcela a cada mês.</span></li>
-            <li><i class="ico ico--check" aria-hidden="true"></i><span>Diário em PDF para registrar as respostas.</span></li>
-            <li><i class="ico ico--check" aria-hidden="true"></i><span>Um encontro ao vivo por mês, com participação opcional.</span></li>
-            <li><i class="ico ico--check" aria-hidden="true"></i><span>Acesso por 12 meses.</span></li>
+            <li><i class="ico ico--check" aria-hidden="true"></i><span>365 perguntas guiadas, uma por dia.</span></li>
+            <li><i class="ico ico--check" aria-hidden="true"></i><span>12 temas, de janeiro a dezembro.</span></li>
+            <li><i class="ico ico--check" aria-hidden="true"></i><span>Espaço para responder em 4 anos diferentes.</span></li>
+            <li><i class="ico ico--check" aria-hidden="true"></i><span>Comunidade no WhatsApp.</span></li>
+            <li><i class="ico ico--check" aria-hidden="true"></i><span>Garantia de 7 dias.</span></li>
           </ul>
         </div>
       </div>
@@ -730,19 +905,28 @@
       <div class="container">
         <div class="center reveal">
           <span class="eyebrow">Inscrição</span>
-          <h2 class="display d2">Reserve um tempo para você</h2>
+          <h2 class="display d2"><span data-ano-novo="ano">Comece o ano com a pergunta 1.</span><span data-ano-novo="sempre">Comece pela pergunta 1.</span></h2>
+          <p class="offer__sub"><span data-ano-novo="ano">O diário começa no dia 1º de janeiro com a pergunta 1: “Quem sou eu além do meu nome?”</span><span data-ano-novo="sempre">A pergunta 1 é “Quem sou eu além do meu nome?”.</span></p>
         </div>
         <div class="ticket reveal">
           <div class="ticket__main">
             <span class="mark" data-lily="mark" aria-hidden="true"></span>
-            <h3 class="display d3">Jornada de Autoconhecimento<span class="price-card-sep"> · </span><span class="price-card-term">12 meses</span></h3>
+            <h3 class="display d3">Jornada de Autoconhecimento<span class="price-card-sep"> · </span><span class="price-card-term">365 perguntas</span></h3>
             <p class="price">R$ 27,00</p>
             <p class="price-sub">valor total, à vista no Pix ou boleto</p>
+            <p class="ticket__unit">Menos de R$ 0,08 por pergunta.</p>
             <div class="installments caption" aria-label="Opções de parcelamento no cartão">
               <span>3x de R$ 9,00</span>
               <span>6x de R$ 4,50</span>
               <span>12x de R$ 2,25</span>
             </div>
+            <ul class="ticket__list" aria-label="O que está incluído na jornada">
+              <li><i class="ico ico--check" aria-hidden="true"></i><span>365 perguntas guiadas, uma por dia</span></li>
+              <li><i class="ico ico--check" aria-hidden="true"></i><span>12 temas, de janeiro a dezembro</span></li>
+              <li><i class="ico ico--check" aria-hidden="true"></i><span>Espaço para responder em 4 anos diferentes</span></li>
+              <li><i class="ico ico--check" aria-hidden="true"></i><span>Comunidade no WhatsApp</span></li>
+              <li><i class="ico ico--check" aria-hidden="true"></i><span>Garantia de 7 dias</span></li>
+            </ul>
           </div>
           <div class="ticket__stub">
             <p class="note">Pagamento único, sem renovação automática. Garantia de 7 dias.</p>
@@ -782,8 +966,13 @@
         </div>
         <div class="acc acc--faq">
           <details><summary><span class="acc__title">Preciso ter experiência?</span></summary><p>Não. Basta disposição para refletir e escrever.</p></details>
-          <details><summary><span class="acc__title">Quanto tempo preciso reservar?</span></summary><p>Sugerimos de 15 a 30 minutos por semana. Você pode fazer no seu ritmo.</p></details>
-          <details><summary><span class="acc__title">Os 12 meses são liberados de uma vez?</span></summary><p>Não. Um novo tema é liberado a cada mês, e os anteriores continuam disponíveis durante o período de acesso.</p></details>
+          <details><summary><span class="acc__title">Quanto tempo preciso por dia?</span></summary><p>Alguns minutos. Você pode responder ao acordar ou antes de dormir, no seu ritmo.</p></details>
+          <details><summary><span class="acc__title">E se eu esquecer um dia?</span></summary><p>Responda depois, sem problema. Uma pergunta por dia é um convite ao ritmo, não uma obrigação.</p></details>
+          <details><summary><span class="acc__title">Preciso começar em janeiro?</span></summary><p>Não. Comece quando quiser.</p></details>
+          <details><summary><span class="acc__title">Onde acesso o diário?</span></summary><p>No Notion. Você recebe um link com as 365 perguntas já organizadas por tema e dia. Se você já usa o Notion, é só abrir; se ainda não usa, criar uma conta gratuita leva poucos minutos.</p></details>
+          <details><summary><span class="acc__title">Preciso ter Notion?</span></summary><p>Depende da sua resposta acima: se você já tem conta, basta entrar; se não tem, é só criar uma gratuita para responder ao diário, pelo computador ou pelo celular.</p></details>
+          <details><summary><span class="acc__title">E se eu já tentei diário e larguei?</span></summary><p>Em vez de uma página em branco, você recebe uma pergunta pronta por dia. Fica mais fácil manter o ritmo. E, se passar dias sem responder, é só retomar depois.</p></details>
+          <details><summary><span class="acc__title">Como funciona a comunidade?</span></summary><p>Junto com o diário, você entra na comunidade no WhatsApp: um espaço para quem está no mesmo caminho trocar o que descobre. Suas respostas continuam só suas.</p></details>
           <details><summary><span class="acc__title">Isso substitui terapia?</span></summary><p>Não. É uma prática de reflexão e não é tratamento psicológico ou médico. Se você estiver em sofrimento intenso, procure um profissional habilitado.</p></details>
           <details><summary><span class="acc__title">Como funciona a garantia?</span></summary><p>Você pode pedir o reembolso em até 7 dias após a compra, pelo e-mail de suporte, sem precisar justificar.</p></details>
         </div>
@@ -832,19 +1021,32 @@
     document.getElementById("current-year").textContent = new Date().getFullYear();
 
     // Respostas salvas somente no navegador da pessoa.
-    const fields = document.querySelectorAll("textarea");
+    const fields = Array.from(document.querySelectorAll(".diary textarea"));
+    const countEl = document.getElementById("diary-count");
+    const barEl = document.getElementById("diary-bar");
+    const trackEl = document.getElementById("diary-track");
+    const updateProgress = () => {
+      const done = fields.filter((field) => field.value.trim().length > 0).length;
+      if (countEl) countEl.textContent = done + " de " + fields.length + " respondidas";
+      if (barEl) barEl.style.width = (fields.length ? (done / fields.length) * 100 : 0) + "%";
+      if (trackEl) trackEl.setAttribute("aria-valuenow", String(done));
+    };
     fields.forEach((field) => {
-      const key = "jornada-" + field.id;
+      // Prefixo novo para não carregar respostas das perguntas antigas no lugar das atuais.
+      const key = "jornada365-" + field.id;
       try { field.value = localStorage.getItem(key) || ""; } catch (e) {}
       field.addEventListener("input", () => {
         try { localStorage.setItem(key, field.value); } catch (e) {}
+        updateProgress();
       });
     });
+    updateProgress();
     document.getElementById("clear").addEventListener("click", () => {
       fields.forEach((field) => {
         field.value = "";
-        try { localStorage.removeItem("jornada-" + field.id); } catch (e) {}
+        try { localStorage.removeItem("jornada365-" + field.id); } catch (e) {}
       });
+      updateProgress();
     });
 
     (function () {
@@ -1024,7 +1226,7 @@
       }
 
       /* ---------- Linhas que entram em sequência ---------- */
-      const rows = document.querySelectorAll(".acc details, .check-list li, .diary > label, .diary > textarea, .diary > .button-row, .about__copy > .eyebrow, .about__copy > p, .about__copy > .when, .installments span");
+      const rows = document.querySelectorAll(".acc details, .check-list li, .diary > .diary__progress, .diary > label, .diary > textarea, .diary > .button-row, .diary > .diary__more, .about__copy > .eyebrow, .about__copy > p, .about__copy > .when, .installments span");
       if (!hasIO) {
         rows.forEach((el) => el.classList.add("is-visible"));
       } else {
