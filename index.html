@@ -459,6 +459,13 @@
     .ticket__list { display: grid; gap: 10px; max-width: 350px; margin: 28px auto 0; padding: 0; list-style: none; text-align: left; color: var(--cream); font-size: .9375rem; line-height: 1.4rem; }
     .ticket__list li { display: flex; align-items: flex-start; gap: 10px; }
     .ticket__list .ico { width: 18px; height: 18px; margin-top: 1px; color: var(--amber); }
+    @media (max-width: 480px) and (max-height: 700px) {
+      .ticket__main { padding-bottom: 24px; }
+      .ticket__stub { padding-top: 24px; padding-bottom: 24px; }
+      .installments { margin-top: 16px; }
+      .ticket__list { gap: 6px; margin-top: 18px; }
+      .note { margin-bottom: 16px; }
+    }
 
     /* =====================================================================
        SOBRE
@@ -1338,12 +1345,29 @@
       document.querySelectorAll('a[data-scroll="checkout"]').forEach((link) => {
         link.addEventListener("click", (e) => {
           const cta = document.querySelector(".ticket__stub .button");
-          if (!cta) return;
+          const price = document.querySelector(".price");
+          if (!cta || !price) return;
           e.preventDefault();
-          let y = 0;
-          for (let n = cta; n; n = n.offsetParent) y += n.offsetTop;
-          const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-          const top = Math.max(0, Math.min(max, y + cta.offsetHeight / 2 - window.innerHeight / 2));
+          const absTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
+          const vh = window.innerHeight;
+          const nav = document.querySelector(".nav");
+          const navBottom = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+          const priceTop = absTop(price);
+          const ctaTop = absTop(cta);
+          const ctaBottom = ctaTop + cta.offsetHeight;
+          const span = ctaBottom - priceTop;
+          const gap = 10;
+          const avail = vh - navBottom;
+          let top;
+          if (span <= avail - gap * 2) {
+            // Preço e botão cabem juntos: centraliza o conjunto na área livre abaixo do menu.
+            top = priceTop - (navBottom + (avail - span) / 2);
+          } else {
+            // Telas muito baixas: mantém o botão de compra centralizado.
+            top = ctaTop + cta.offsetHeight / 2 - vh / 2;
+          }
+          const max = Math.max(0, document.documentElement.scrollHeight - vh);
+          top = Math.max(0, Math.min(max, top));
           window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
           try { history.replaceState(null, "", "#oferta"); } catch (err) {}
         });
